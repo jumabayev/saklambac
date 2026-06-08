@@ -1,0 +1,31 @@
+# Godot build cache — yeniden üretilir
+.godot/
+.import/
+*.tmp
+*.translation
+
+# Mono
+.mono/
+data_*/
+mono_crash.*.json
+
+# Derlenmiş binary'ler (GitHub Releases'a yüklenir)
+*.exe
+*.apk
+*.idsig
+*.aab
+
+# Asset paket zip/extract (orijinal dosyalar Kenney'den, sadece gerekli .glb'ler models/'da)
+assets/vehicles/car-kit/
+assets/vehicles/space-kit/
+assets/vehicles/*.zip
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Kenney legacy
+build/

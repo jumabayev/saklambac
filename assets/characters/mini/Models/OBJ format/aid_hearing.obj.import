@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b1k7k57fs3bar"
+path="res://.godot/imported/aid_hearing.obj-a2cf4288da622a10ec1c84c96f6c8826.mesh"
+
+[deps]
+
+files=["res://.godot/imported/aid_hearing.obj-a2cf4288da622a10ec1c84c96f6c8826.mesh"]
+
+source_file="res://assets/characters/mini/Models/OBJ format/aid_hearing.obj"
+dest_files=["res://.godot/imported/aid_hearing.obj-a2cf4288da622a10ec1c84c96f6c8826.mesh", "res://.godot/imported/aid_hearing.obj-a2cf4288da622a10ec1c84c96f6c8826.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Bot.gd" id="1_bot"]
+[ext_resource type="PackedScene" path="res://assets/characters/mini/Models/GLB format/character-female-a.glb" id="2_botchar"]
+
+[sub_resource type="CapsuleShape3D" id="bot_cap"]
+radius = 0.35
+height = 1.6
+
+[node name="Bot" type="CharacterBody3D"]
+script = ExtResource("1_bot")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("bot_cap")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Char" parent="Model" instance=ExtResource("2_botchar")]

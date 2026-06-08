@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Vehicle.gd" id="1_v"]
+
+[sub_resource type="BoxShape3D" id="cs1"]
+size = Vector3(6.0, 1.0, 4.0)
+
+[sub_resource type="CapsuleMesh" id="m_body"]
+radius = 0.7
+height = 4.5
+
+[sub_resource type="StandardMaterial3D" id="mat_white"]
+albedo_color = Color(0.96, 0.96, 0.97, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m_wing"]
+size = Vector3(7.0, 0.18, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="mat_red"]
+albedo_color = Color(0.88, 0.32, 0.32, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="m_tail_h"]
+size = Vector3(2.2, 0.15, 0.7)
+
+[sub_resource type="BoxMesh" id="m_tail_v"]
+size = Vector3(0.15, 0.9, 0.9)
+
+[sub_resource type="CylinderMesh" id="m_prop"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 2.6
+
+[node name="Plane" type="CharacterBody3D"]
+script = ExtResource("1_v")
+max_speed = 22.0
+turn_speed = 2.0
+vehicle_type = "plane"
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("cs1")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("m_body")
+material_override = SubResource("mat_white")
+
+[node name="Wing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("m_wing")
+material_override = SubResource("mat_red")
+
+[node name="TailH" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -2.2)
+mesh = SubResource("m_tail_h")
+material_override = SubResource("mat_red")
+
+[node name="TailV" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -2.2)
+mesh = SubResource("m_tail_v")
+material_override = SubResource("mat_red")
+
+[node name="Propeller" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 2.4)
+mesh = SubResource("m_prop")
+material_override = SubResource("mat_white")
